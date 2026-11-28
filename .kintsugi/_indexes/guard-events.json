@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "context": "transition=yaprak_triage actor=yaprak",
+      "hook": "pipeline-state-machine",
+      "mode": "warn",
+      "reason": "T3 tier without risky label",
+      "result": "warned",
+      "timestamp": "2026-11-28T12:14:03.651Z"
+    },
+    {
+      "context": "transition=yaprak_triage actor=yaprak",
+      "hook": "pipeline-state-machine",
+      "mode": "warn",
+      "reason": "T3 tier without risky label",
+      "result": "warned",
+      "timestamp": "2026-11-28T12:14:03.664Z"
+    },
+    {
+      "context": "transition=yaprak_triage actor=yaprak",
+      "hook": "pipeline-state-machine",
+      "mode": "warn",
+      "reason": "T3 tier without risky label",
+      "result": "warned",
+      "timestamp": "2026-11-28T12:14:03.668Z"
+    }
+  ],
+  "layout_version": "1"
+}

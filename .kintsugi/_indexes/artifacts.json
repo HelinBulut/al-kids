@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2169,
+      "id": "D-001",
+      "kind": "vault-decision",
+      "path": "vault/decisions/D-001-first-target-segment-chains-academies.md",
+      "updated_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "bytes": 2824,
+      "id": "D-002",
+      "kind": "vault-decision",
+      "path": "vault/decisions/D-002-mvp-ai-daily-and-monthly-report-drafts.md",
+      "updated_at": "2026-11-28T00:00:00Z"
+    }
+  ],
+  "layout_version": "1",
+  "rebuilt_at": "2026-11-28T20:35:53.584Z"
+}

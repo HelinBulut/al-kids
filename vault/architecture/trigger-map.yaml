@@ -1,0 +1,146 @@
+# kintsugi:unadapted-trigger-map — seeded by kintsugi_bootstrap from examples/trigger-map.yaml.
+# Its rules match that template's paths and its header describes that template.
+# Adapt every match.paths glob and risky_roots entry to this workspace, rewrite
+# the header line below to describe it, then delete these four lines; kintsugi_doctor warns (trigger_map_fit) until then.
+# Trigger map example for Upland project
+# Path: vault/architecture/trigger-map.yaml
+# Owner: saadettin
+# Schema: trigger-map.v1.yaml
+
+trigger_map_version: 1
+owner: saadettin
+default_uncovered_action: warn
+
+risky_roots:
+  - apps/api/src/modules/auth/
+  - apps/api/src/modules/permission/
+  - apps/api/src/modules/billing/
+  - apps/api/src/modules/tenant/
+  - apps/api/src/modules/subscription/
+  - apps/api/src/migrations/
+  - packages/shared/src/contracts/
+
+rules:
+  - id: auth-touched
+    description: "Auth/permission paths change → İffet required, T3 implication"
+    match:
+      paths:
+        - "apps/api/src/modules/auth/**"
+        - "apps/api/src/modules/permission/**"
+        - "apps/web/middleware/auth.ts"
+        - "apps/web/composables/useAuth.ts"
+    match_keywords:
+      - login
+      - signup
+      - signin
+      - token
+      - permission
+      - rbac
+      - oauth
+    required_gates: [iffet, fatos]
+    recommended_gates: [sehsuvar_playwright]
+    tier_implication: T3
+
+  - id: billing-touched
+    description: "Billing / subscription / pricing paths → İffet required, T3"
+    match:
+      paths:
+        - "apps/api/src/modules/billing/**"
+        - "apps/api/src/modules/subscription/**"
+        - "apps/api/src/modules/payment/**"
+    match_keywords:
+      - stripe
+      - checkout
+      - invoice
+      - subscription
+      - pricing
+    required_gates: [iffet, fatos]
+    recommended_gates: [sehsuvar_playwright]
+    tier_implication: T3
+
+  - id: tenant-isolation-touched
+    description: "Tenant scoping changes → İffet required, T3"
+    match:
+      paths:
+        - "apps/api/src/modules/tenant/**"
+        - "apps/api/src/common/middleware/tenant-scope*.ts"
+    match_keywords:
+      - tenant_id
+      - organization_id
+      - cross-tenant
+    required_gates: [iffet, fatos]
+    recommended_gates: []
+    tier_implication: T3
+
+  - id: migration-touched
+    description: "DB migration → İffet + reviewer"
+    match:
+      paths:
+        - "apps/api/src/migrations/**"
+    required_gates: [iffet, fatos]
+    recommended_gates: []
+    tier_implication: T3
+    # #475 + #467 — a migration IS the transition: it changes the shape of rows
+    # that already exist. A dispatch touching these paths is asked what a record
+    # written BEFORE the change does (#475 — a prefill gated on a field only new
+    # saves populate renders blank for every existing record) and which
+    # write-sites supply the value it now reads (#467 — an ingest made to refuse
+    # without two identifiers no shipped form could send). Both warn; both accept
+    # "n/a — <reason>".
+    changes_stored_shape: true
+
+  - id: contract-touched
+    description: "Shared API contracts → cross-lane impact mandatory"
+    match:
+      paths:
+        - "packages/shared/src/contracts/**"
+    required_gates: [fatos]
+    recommended_gates: [sehsuvar_integration_test]
+    tier_implication: T2
+    # #386 / HC-2026-07-009 — every workspace that CONSUMES the shared contracts
+    # must typecheck before a lane touching them may complete. Widening
+    # `FormField.label` to `LocalizedText` broke seven `.vue` consumers: the lane
+    # ran shared jest + api typecheck, skipped the web typecheck, and reported
+    # green. kintsugi_complete_lane now REFUSES evidence that omits any of these.
+    #
+    # Kintsugi cannot infer this list — it is a portable MCP server and knows
+    # nothing about your workspaces. Declare the real commands for YOUR repo.
+    full_suite_targets:
+      - "pnpm --filter @upland/web typecheck"
+      - "pnpm --filter @upland/api typecheck"
+
+  - id: i18n-touched
+    description: "Locale/copy değişikliği → Aslı recommended"
+    match:
+      paths:
+        - "apps/web/i18n/locales/**"
+    required_gates: []
+    recommended_gates: [asli]
+    tier_implication: null
+
+  - id: ui-component-design-touched
+    description: "Design tokens / shared UI components"
+    match:
+      paths:
+        - "packages/ui/**"
+        - "apps/web/assets/css/tokens.css"
+    required_gates: []
+    recommended_gates: [asli, sehsuvar_playwright]
+    tier_implication: null
+
+override_policy:
+  iffet:
+    approved_by: [iffet, owner]
+    evidence_required: true
+  asli:
+    approved_by: [asli, burhan]
+    evidence_required: true
+  fatos:
+    approved_by: [owner]
+    evidence_required: true
+  sehsuvar_playwright:
+    approved_by: [sahika, owner]
+    evidence_required: true
+  sehsuvar_integration_test:
+    approved_by: [sahika, owner]
+    evidence_required: true

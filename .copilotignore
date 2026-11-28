@@ -1,0 +1,9 @@
+# Kintsugi generated artifacts — exclude from Copilot review (#88)
+.kintsugi/dispatch/
+.kintsugi/evidence/
+.kintsugi/reviews/
+.kintsugi/hardening/
+.kintsugi/postmortems/
+.kintsugi/_indexes/
+.kintsugi/_audit/
+vault/migrations/

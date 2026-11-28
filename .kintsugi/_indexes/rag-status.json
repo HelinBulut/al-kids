@@ -1,0 +1,22 @@
+{
+  "layout_version": "1",
+  "namespaces": {
+    "vault": {
+      "embedder_id": "Xenova/all-MiniLM-L6-v2",
+      "files": {
+        "vault/decisions/D-001-first-target-segment-chains-academies.md": {
+          "chunk_count": 6,
+          "indexed_commit": "eb39abd76be1b05b41116213cbabb2191148e7c0",
+          "ingested_at": "2026-11-28T13:50:11.848Z",
+          "source_hash": "52b7d87509e0f9133eaaa95284774f3da04ff278f49d71a986f0859ea3a14c01"
+        },
+        "vault/decisions/D-002-mvp-ai-daily-and-monthly-report-drafts.md": {
+          "chunk_count": 7,
+          "indexed_commit": "eb39abd76be1b05b41116213cbabb2191148e7c0",
+          "ingested_at": "2026-11-28T20:35:53.713Z",
+          "source_hash": "a32db3cc862ee72fd52f53c0e063c4a6b4656edd2f3556840114f3439d4a0ba0"
+        }
+      }
+    }
+  }
+}

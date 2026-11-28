@@ -1,0 +1,27 @@
+{
+  "all_time": {
+    "targeted_read_count": {
+      "by_tier": {},
+      "last_updated": "2026-11-28T13:49:40.303Z",
+      "total": 1,
+      "untiered": 1
+    },
+    "validate_transition_warn_count": {
+      "by_tier": {
+        "T3": 3
+      },
+      "last_updated": "2026-11-28T12:14:03.670Z",
+      "total": 3
+    },
+    "vault_rag_query_count": {
+      "by_tier": {},
+      "last_updated": "2026-11-28T13:49:40.309Z",
+      "total": 1,
+      "untiered": 1
+    }
+  },
+  "layout_version": "1",
+  "schema_version": 1,
+  "sprints": {},
+  "updated_at": "2026-11-28T13:49:40.309Z"
+}

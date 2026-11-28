@@ -1,0 +1,7 @@
+# Kintsugi runtime/local paths (#88)
+.kintsugi/_locks/
+.kintsugi/_rag/
+.kintsugi/_meta/issue-snapshot/
+.kintsugi/_meta/local.yaml
+.pids/
+.logs/

@@ -1,0 +1,11 @@
+# Kintsugi generated artifacts — collapse in PR diffs (#88)
+.kintsugi/dispatch/** linguist-generated=true
+.kintsugi/evidence/** linguist-generated=true
+.kintsugi/reviews/** linguist-generated=true
+.kintsugi/hardening/** linguist-generated=true
+.kintsugi/postmortems/** linguist-generated=true
+.kintsugi/_indexes/** linguist-generated=true
+.kintsugi/_audit/** linguist-generated=true
+vault/migrations/** linguist-generated=true
+*.jsonl linguist-generated=true
+.kintsugi/_audit/** merge=union
