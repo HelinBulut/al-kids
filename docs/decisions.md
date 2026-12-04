@@ -83,7 +83,7 @@ Format: Tarih — Karar / Gerekçe / Alternatif. Ayrıntı: `docs/architecture.m
 - **Alternatif:** AI'ın taslağı doğrudan DB'ye yazması (yazma yetkisi gerektirir, gereksiz risk); ikinci bir LLM ile doğrulama (maliyet ve karmaşıklık; MVP sonrası değerlendirilebilir).
 
 ### 2026-11-26 — PO kararları (Product Owner tarafından kesinleştirildi)
-1. Onay ve yayın ayrı işlemlerdir. Akademi onaylar; rapor belirlenen tarihte veliye yayınlanır.
+1. [İPTAL — Analiz v1.1, 2026-11-30, BR-05: aylık rapor hiçbir durumda veliye açılmaz; onay yalnızca kurum içi tamamlanmadır] ~~Onay ve yayın ayrı işlemlerdir. Akademi onaylar; rapor belirlenen tarihte veliye yayınlanır.~~
 2. Yayınlanmış raporun düzeltilmesi gerekirse yeni versiyon oluşturulur ve tekrar onaya gönderilir.
 3. Akademi raporu doğrudan düzenleyemez; yalnızca düzeltme notu ekleyip öğretmene geri gönderebilir.
 4. Okul yönetimi kendi okulunun raporlarını salt okunur görüntüler.
@@ -128,3 +128,24 @@ Format: Tarih — Karar / Gerekçe / Alternatif. Ayrıntı: `docs/architecture.m
 - **Karar:** Projede iş Kintsugi ekip akışıyla yürür: Yaprak triyaj, Burhan ürün ve sprint, Şahika teknik plan ve yürütme. `CLAUDE.md` bu modele göre güncellendi.
 - **Gerekçe:** İki ayrı ajan modeli aynı işi farklı yerlere yönlendiriyordu; issue'lar (#6, #7) zaten Kintsugi sahipleriyle açılmıştı.
 - **Alternatif:** `.claude/agents/` altındaki tech-lead / designer / developer / qa-engineer seti.
+
+### 2026-11-29 — Dönemlik kazanım karnesi yapılmayacak
+- **Karar:** Okulun talep ettiği dönemlik dijital gelişim karnesi kapsam dışı. Karne ölçeği ve AI'ın karneye seviye önermesi soruları da bu kararla kapandı.
+- **Gerekçe:** Helin'in kararı (2026-11-29). Ekip değerlendirmesinde ölçeğin e-Okul ile uyumsuzluğu ve çift giriş riski öne çıkmıştı (`docs/discovery/new-functions-council.md`).
+- **Alternatif:** e-Okul'un 4 seviyesiyle karne ve AI seviye önerisi.
+
+### 2026-11-30 — [KISMEN İPTAL — Analiz v1.1: personel giriş-çıkışı da kapsam dışı (eski FR-14); çocuk giriş-çıkışı kararı geçerli] Çocuk giriş-çıkışı yok; personel giriş-çıkışı yalnızca basit iç kullanım
+- **Karar:** Öğrenci giriş-çıkış ve teslim takibi kapsam dışı. Personel için yalnızca basit "geldim/çıktım" kaydı olur. Kaydı öğretmen girer, yalnızca kendi okulunun yönetimi görür. Veli ve akademi göremez. Biyometrik veri yok ve PDKS'nin yerine geçmez.
+- **Gerekçe:** Helin'in kararı (2026-11-30). Hukuk görüşü (`docs/discovery/new-functions-council.md`): QR/PIN yeterli, biyometrik engelli, personel aydınlatma metni gerekir.
+- **Alternatif:** Çocuk teslimi için personel onayı ya da veli QR'ı (ekip değerlendirmesinde öneriliyordu); personel takibini tamamen kapsam dışı bırakmak.
+
+### 2026-12-04 — Analiz v1.1 açık noktaları: Helin kararları
+- **Karar:** Analiz v1.1'deki açık noktalardan 14 tanesi karara bağlandı. Öne çıkanlar:
+  - MVP'ye girenler: güvenli haftalık plan ve ders geri bildirimi, veli ilaç bildirimi, öğretmenin sınıf paylaşımı (veli yalnızca okur), branş hatırlatması ve özel gün duyuruları.
+  - Sesli not teste bağlı (#6).
+  - Kulüp, veli randevusu, çocuğa özel öneri ve yapay zekâ ebeveyn rehberi sonraki sürümde.
+  - Pilot tam ücretli; hedef aylık rapor süresinin öğrenci başına 5 dakikanın altına inmesi.
+  - Tam liste ve diğer kararlar (yemek kuralları, düzeltme, materyal koruma, albüm, mesaj): `docs/discovery/analysis-v1.1-gaps.md` "Alınan kararlar" tablosu.
+- **Gerekçe:** Helin'in sırası: önce dokümandaki eksikler, sonra MVP, sonra tasarım, en son yazılım. Kararlar tek tek soru turlarıyla alındı.
+- **Alternatif:** Ekip önerileri her maddede tabloda; Helin'in ayrıldığı noktalar: mesaj bildirimi her saatte (öneri: okul saatleri), pilot hedefi 5 dakika (öneri: yarıya), pilot tam ücretli (öneri: ücretsiz, hedefe bağlı geçiş).
+
